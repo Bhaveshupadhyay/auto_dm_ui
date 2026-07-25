@@ -1,0 +1,1088 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Auto DM MVP",
+    "description": "AI-powered Instagram course sales automation backend",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaign": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Get Campaigns",
+        "description": "List all campaigns.",
+        "operationId": "get_campaigns_api_v1_campaign_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_list_CampaignResponse__"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Create Campaign",
+        "description": "Create a new campaign that watches an Instagram post for a keyword.",
+        "operationId": "create_campaign_api_v1_campaign_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_CampaignResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaign/stats": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Get Campaign Stats",
+        "description": "Get campaign dashboard statistics.",
+        "operationId": "get_campaign_stats_api_v1_campaign_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_CampaignStatsResponse_"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaign/{campaign_id}": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Get Campaign",
+        "description": "Get a single campaign by ID.",
+        "operationId": "get_campaign_api_v1_campaign__campaign_id__get",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_CampaignResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Campaigns"
+        ],
+        "summary": "Delete Campaign",
+        "description": "Soft-delete a campaign by ID.",
+        "operationId": "delete_campaign_api_v1_campaign__campaign_id__delete",
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/instagram/sync-comments": {
+      "post": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Sync Comments",
+        "description": "Manually trigger comment sync for one or all active campaigns.\nQueues AI intent analysis for any new comments found.",
+        "operationId": "sync_comments_api_v1_instagram_sync_comments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncCommentsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/instagram/send-dm": {
+      "post": {
+        "tags": [
+          "Instagram"
+        ],
+        "summary": "Send Dm",
+        "description": "Manually send a payment link DM for a specific comment.\nReturns success or failure status.",
+        "operationId": "send_dm_api_v1_instagram_send_dm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendDMRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment/webhook": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Stripe Webhook",
+        "description": "Stripe webhook receiver.\n- Verifies webhook signature\n- Handles payment_intent.succeeded events\n- Creates order, activates subscription, queues Telegram join",
+        "operationId": "stripe_webhook_api_v1_payment_webhook_post",
+        "parameters": [
+          {
+            "name": "stripe-signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Stripe-Signature"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/payment/dashboard": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Get Payment Dashboard",
+        "description": "Get orders and revenue dashboard data.",
+        "operationId": "get_payment_dashboard_api_v1_payment_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_OrderDashboardResponse_"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/add-user": {
+      "post": {
+        "tags": [
+          "Telegram"
+        ],
+        "summary": "Add User To Telegram",
+        "description": "Generate an invite link and add a user to the Telegram course group.\nMarks the associated order as telegram_joined.",
+        "operationId": "add_user_to_telegram_api_v1_telegram_add_user_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelegramAddUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_TelegramActionResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/telegram/remove-user": {
+      "post": {
+        "tags": [
+          "Telegram"
+        ],
+        "summary": "Remove User From Telegram",
+        "description": "Remove a user from the Telegram course group (on subscription expiry).",
+        "operationId": "remove_user_from_telegram_api_v1_telegram_remove_user_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelegramRemoveUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_TelegramActionResponse_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scheduler/sync-now": {
+      "post": {
+        "tags": [
+          "Scheduler"
+        ],
+        "summary": "Trigger Sync",
+        "description": "Manually trigger the comment sync task.",
+        "operationId": "trigger_sync_api_v1_scheduler_sync_now_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scheduler/reminders-now": {
+      "post": {
+        "tags": [
+          "Scheduler"
+        ],
+        "summary": "Trigger Reminders",
+        "description": "Manually trigger the renewal reminders task.",
+        "operationId": "trigger_reminders_api_v1_scheduler_reminders_now_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scheduler/expiry-now": {
+      "post": {
+        "tags": [
+          "Scheduler"
+        ],
+        "summary": "Trigger Expiry",
+        "description": "Manually trigger the subscription expiry task.",
+        "operationId": "trigger_expiry_api_v1_scheduler_expiry_now_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leads": {
+      "get": {
+        "tags": [
+          "Leads"
+        ],
+        "summary": "Get Leads",
+        "description": "Get all comments with AI intent analysis results (lead dashboard).",
+        "operationId": "get_leads_api_v1_leads_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResponse_list_CommentResponse__"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CampaignCreate": {
+        "properties": {
+          "instagram_media_id": {
+            "type": "string",
+            "title": "Instagram Media Id",
+            "description": "Instagram post/reel media ID"
+          },
+          "keyword": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Keyword",
+            "description": "Trigger keyword to watch"
+          },
+          "payment_link": {
+            "type": "string",
+            "title": "Payment Link",
+            "description": "Payment URL to send interested users"
+          },
+          "telegram_group_id": {
+            "type": "string",
+            "title": "Telegram Group Id",
+            "description": "Telegram group ID for course access"
+          },
+          "subscription_days": {
+            "type": "integer",
+            "maximum": 365,
+            "minimum": 1,
+            "title": "Subscription Days",
+            "description": "Subscription duration in days",
+            "default": 30
+          }
+        },
+        "type": "object",
+        "required": [
+          "instagram_media_id",
+          "keyword",
+          "payment_link",
+          "telegram_group_id"
+        ],
+        "title": "CampaignCreate"
+      },
+      "CampaignResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "instagram_media_id": {
+            "type": "string",
+            "title": "Instagram Media Id"
+          },
+          "keyword": {
+            "type": "string",
+            "title": "Keyword"
+          },
+          "payment_link": {
+            "type": "string",
+            "title": "Payment Link"
+          },
+          "telegram_group_id": {
+            "type": "string",
+            "title": "Telegram Group Id"
+          },
+          "subscription_days": {
+            "type": "integer",
+            "title": "Subscription Days"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "instagram_media_id",
+          "keyword",
+          "payment_link",
+          "telegram_group_id",
+          "subscription_days",
+          "status",
+          "created_at"
+        ],
+        "title": "CampaignResponse"
+      },
+      "CampaignStatsResponse": {
+        "properties": {
+          "total_campaigns": {
+            "type": "integer",
+            "title": "Total Campaigns"
+          },
+          "active_campaigns": {
+            "type": "integer",
+            "title": "Active Campaigns"
+          },
+          "total_comments": {
+            "type": "integer",
+            "title": "Total Comments"
+          },
+          "interested_users": {
+            "type": "integer",
+            "title": "Interested Users"
+          },
+          "dms_sent": {
+            "type": "integer",
+            "title": "Dms Sent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_campaigns",
+          "active_campaigns",
+          "total_comments",
+          "interested_users",
+          "dms_sent"
+        ],
+        "title": "CampaignStatsResponse"
+      },
+      "CommentResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "campaign_id": {
+            "type": "string",
+            "title": "Campaign Id"
+          },
+          "instagram_comment_id": {
+            "type": "string",
+            "title": "Instagram Comment Id"
+          },
+          "instagram_user_id": {
+            "type": "string",
+            "title": "Instagram User Id"
+          },
+          "comment_text": {
+            "type": "string",
+            "title": "Comment Text"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "intent_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent Reason"
+          },
+          "dm_sent": {
+            "type": "boolean",
+            "title": "Dm Sent"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "campaign_id",
+          "instagram_comment_id",
+          "instagram_user_id",
+          "comment_text",
+          "dm_sent",
+          "created_at"
+        ],
+        "title": "CommentResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OrderDashboardResponse": {
+        "properties": {
+          "revenue": {
+            "type": "number",
+            "title": "Revenue"
+          },
+          "active_users": {
+            "type": "integer",
+            "title": "Active Users"
+          },
+          "expired_users": {
+            "type": "integer",
+            "title": "Expired Users"
+          },
+          "pending_payments": {
+            "type": "integer",
+            "title": "Pending Payments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revenue",
+          "active_users",
+          "expired_users",
+          "pending_payments"
+        ],
+        "title": "OrderDashboardResponse"
+      },
+      "SendDMRequest": {
+        "properties": {
+          "comment_id": {
+            "type": "string",
+            "title": "Comment Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "comment_id"
+        ],
+        "title": "SendDMRequest"
+      },
+      "SuccessResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse"
+      },
+      "SuccessResponse_CampaignResponse_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CampaignResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[CampaignResponse]"
+      },
+      "SuccessResponse_CampaignStatsResponse_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CampaignStatsResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[CampaignStatsResponse]"
+      },
+      "SuccessResponse_OrderDashboardResponse_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderDashboardResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[OrderDashboardResponse]"
+      },
+      "SuccessResponse_TelegramActionResponse_": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TelegramActionResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[TelegramActionResponse]"
+      },
+      "SuccessResponse_list_CampaignResponse__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CampaignResponse"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[list[CampaignResponse]]"
+      },
+      "SuccessResponse_list_CommentResponse__": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "OK"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CommentResponse"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "type": "object",
+        "title": "SuccessResponse[list[CommentResponse]]"
+      },
+      "SyncCommentsRequest": {
+        "properties": {
+          "campaign_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaign Id"
+          }
+        },
+        "type": "object",
+        "title": "SyncCommentsRequest"
+      },
+      "TelegramActionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "invite_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite Link"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message"
+        ],
+        "title": "TelegramActionResponse"
+      },
+      "TelegramAddUserRequest": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "campaign_id": {
+            "type": "string",
+            "title": "Campaign Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "campaign_id"
+        ],
+        "title": "TelegramAddUserRequest"
+      },
+      "TelegramRemoveUserRequest": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "campaign_id": {
+            "type": "string",
+            "title": "Campaign Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "campaign_id"
+        ],
+        "title": "TelegramRemoveUserRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
